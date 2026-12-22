@@ -1,60 +1,151 @@
 # Exposure
 
-How much more would the same purchases cost in San Francisco? How much of an investment account is tied to the company in a headline? Exposure connects news to a household’s editable balances, shows the arithmetic and lets the reader test another assumption.
+Exposure is a web dashboard that shows how much a news story or a local price change could affect one household's money. It takes the balances you enter, works out how much is tied to each company or expense, and shows the calculation behind every result.
 
-![San Francisco briefing](public/dashboard.png)
+![Exposure dashboard with a San Francisco budget and a sample portfolio](public/dashboard.png)
 
-## Try it locally
+## Demo video
 
-Use Node.js 24 and npm 11 in this directory.
+[![Opening frame of the Exposure demo video](docs/images/video.jpg)](Exposure.mp4)
+
+The [one-minute demo](Exposure.mp4) follows an Amazon headline through a portfolio, then compares rent and gasoline in a monthly budget. The file is 77 MB, so you may need to download it to watch it.
+
+## The problem
+
+Percentages in the news are hard to apply to your own finances.
+
+- **Gasoline rose 22.2% and rent rose 2.6%.** On $180 of gas and $2,800 of rent, the rent increase costs more: $72.80 a month against $39.96.
+- **You own $4,000 of Amazon stock.** If you also hold index funds, your real stake is larger. In the sample portfolio it is $6,733.57, because VOO and VUG both own Amazon.
+
+Exposure does this math for both cases and lets you replace the sample numbers with your own.
+
+## What you can do
+
+| Page | What it shows |
+| --- | --- |
+| **Dashboard** | Budget change, portfolio value, featured stories and all 14 calculations |
+| **Portfolio** | Your holdings, returns compared with VOO, and total exposure to each company |
+| **Stories** | Ten annotated articles, recent publisher headlines and an estimate for each stock story |
+| **Sources** | The price data, fund filings and articles behind the numbers |
+| **How it works** | Interactive diagrams that trace a story to a dollar amount |
+
+You can also:
+
+- Edit every balance and expense, or start from a blank form
+- Test a different price move, or see your budget with rent held flat
+- Paste your own headline for one of the eight tracked companies
+- Export the calculations and their sources as a CSV
+
+## How the numbers work
+
+### Company exposure
+
+Many people own the same company twice: directly and through funds. Exposure adds both parts together.
+
+```text
+exposure = direct shares + (VOO balance × company weight) + (VUG balance × company weight)
+```
+
+For Amazon in the sample portfolio:
+
+| Source | Amount |
+| --- | ---: |
+| Direct shares | $4,000.00 |
+| Through VOO | $1,668.67 |
+| Through VUG | $1,064.90 |
+| **Total** | **$6,733.57** |
+
+![Portfolio page showing Amazon exposure from direct shares and two funds](docs/images/exposure.png)
+
+The app tracks NVIDIA, Apple, Microsoft, Amazon, Tesla, Meta, Broadcom and Netflix. Fund weights come from Vanguard's SEC filings.
+
+### Local costs
+
+Each expense is multiplied by the change in its price category for the San Francisco area between August 2025 and August 2026.
+
+| Expense | Before | Change | Added per month |
+| --- | ---: | ---: | ---: |
+| Rent | $2,800 | +2.6% | +$72.80 |
+| Groceries | $600 | +2.2% | +$13.20 |
+| Dining out | $340 | +4.1% | +$13.94 |
+| Health care | $240 | −0.4% | −$0.96 |
+| Gasoline | $180 | +22.2% | +$39.96 |
+| Clothing | $140 | +1.8% | +$2.52 |
+| **Total** | **$4,300** | | **+$141.46** |
+
+### Headline estimates
+
+For a stock story, the app looks at how that stock moved after similar headlines in the past.
+
+1. It tags the headline with topics such as chips, streaming, regulation or product launches.
+2. It compares those topics with past headlines about the same company. Rarer topics count for more.
+3. It takes up to 30 of the closest trading sessions. With fewer than 12, it gives no estimate.
+4. It averages the next-session returns and multiplies the result by your exposure.
+
+For "Amazon adds creators and podcasts to Fire TV," the average move was +0.44%, or +$29.63 on the sample stake. The middle half of past moves ran from −0.75% to +1.77%.
+
+![Amazon story showing the estimate, range and recorded result](docs/images/estimate.png)
+
+The model is a nearest-neighbor search over 6,012 company sessions from 2012 to April 2020. It runs entirely in the browser.
+
+## How accurate are the estimates?
+
+**They are not good enough to trade on.** I tested the model on headlines from January 2019 to April 2020, using only earlier data to make each estimate.
+
+| Measure | Model | Simple baseline |
+| --- | ---: | ---: |
+| Correct direction | 51.6% | 54.9% (always guess "up") |
+| Average error | 2.065 points | 2.011 points (always guess "no change") |
+
+The model did worse than both baselines across the 885 cases where it gave an estimate. That is why the app labels its estimates "Low confidence" and shows the range and the individual matches. Exposure is useful for seeing how much money is tied to a company, not for predicting its price. The full method is in [docs/OUTLOOK.md](docs/OUTLOOK.md).
+
+## Run it locally
+
+You need Node.js 24 and npm 11. The app needs no API keys, database or paid data.
 
 ```sh
+git clone https://github.com/rishitha-muddana/Exposure.git
+cd Exposure
 npm ci
 npm run dev
 ```
 
-Open [the dashboard](http://localhost:3000/). For a production run, stop the development process, run `npm run build` and then `npm start`. The shipped dashboard works without credentials, a database or a market data subscription.
+Then open http://localhost:3000.
 
-## Follow a story
+For a production build:
 
-1. On the [dashboard](http://localhost:3000/), compare rent and gasoline. A 2.6% increase on $2,800 of rent adds more dollars than a 22.2% increase on $180 of fuel. Open **View breakdown**. Six expenses totaling $4,300 would cost $4,441.46 a month after applying the San Francisco area’s August 2025 to August 2026 price changes. Rent accounts for $72.80 of the increase. Choose **Rent held flat** to see the increase fall to $68.66. Switch between **Spending** and **Change** to see which expenses make up the budget and which add the most to the increase.
-2. In [Portfolio](http://localhost:3000/portfolio), **Holdings** lists the investments in the account. The example has $45,000 in VOO, $25,000 in VUG and $30,000 split between NVIDIA, Apple, Microsoft, Amazon, Tesla and Meta. Select a fund to see its holdings by company. Select **vs. VOO** to compare price returns from the Dec 11 close. Move across the graph or use the arrow keys to inspect each trading session.
-3. Switch to [Company exposure](http://localhost:3000/portfolio?view=exposure). NVIDIA appears in both funds and is held directly. Its $15,141.38 includes $8,000 in direct shares plus an estimated $7,141.38 in the funds. Those dollars are already part of the $100,000 portfolio. In **Position breakdown**, choose a source to highlight its share of the position. [Choose Amazon](http://localhost:3000/portfolio?company=amzn) and select **AMZN estimate** for the Fire TV story. Netflix comes entirely through the two funds. The dollar amounts in **Stock exposure** show the Dec 18 stake. Switch between **1D** and **1W** to measure the share price change from Dec 17 or Dec 11. Each tile opens its matching calculation.
-4. Open the [Amazon Fire TV story](http://localhost:3000/stories?story=amzn). The forecast appears directly below the headline. The historical model estimates +0.44% for the next session. At the current $6,733.57 stake that would mean +$29.63. Open **Test your own move** for the lower and upper scenarios, or select a historical bar. The headline estimate stays fixed. The recorded close is shown separately. Use **Try a headline** for another company or your own text.
-5. Choose **Edit numbers**. Set direct NVIDIA shares to zero and check the remaining exposure. **Start blank** clears all sample balances. Changes stay in this tab and clear on reload. **Export CSV** saves the 14 calculations and their sources locally, including any edited amounts.
-6. Open [How it works](http://localhost:3000/method). **Company news** traces the chip export story through individual NVIDIA shares and two funds. **Local prices** shows how six expenses add up to the San Francisco budget change. Select the headline to read it, the balance to edit it, or **Open story & estimate** to inspect the stock calculation.
+```sh
+npm run build
+npm start
+```
 
-## What connects a story to a dollar amount?
+## Built with
 
-The server reads nine public news feeds. Each investment story maps to a ticker. In the browser, a [nearest-neighbor model](docs/OUTLOOK.md) compares the headline with earlier coverage of that stock, finds the returns that followed, and averages those returns. The dollar calculation uses the direct shares and both funds. You can inspect every match and change the amount you own. Pasted text and balances stay in the browser.
+- **App:** Next.js 16, React 19 and TypeScript
+- **Calculations:** decimal.js, to avoid floating-point rounding errors with money
+- **Charts:** SVG, without a chart library
+- **Validation and feeds:** Zod and Saxes
+- **Model preparation:** Python and TypeScript
+- **Optional archive:** PostgreSQL
+- **Testing:** Node test runner, Playwright and axe
 
-The model got direction right in 51.6% of cases with an estimate in its historical test. Always guessing “up” scored 54.9%. The estimates are low confidence. Price changes have many possible causes. The [archive editor](docs/OPERATIONS.md#optional-editorial-selection) runs independently of the dashboard.
+## Project structure
 
-## Dates and scope
+```text
+app/          Pages, styles and API routes
+components/   Dashboard, portfolio, stories, charts and editor
+lib/          Calculations, headline model and story data
+lib/server/   News feeds, data sources and archive storage
+data/         Saved model, test results and archived records
+scripts/      Model training, data updates and benchmarks
+db/           PostgreSQL migration for the optional archive
+tests/        Unit, integration and browser tests
+docs/         Model, deployment and testing notes
+```
 
-- [Local costs](https://www.bls.gov/regions/west/news-release/2026/consumerpriceindex_sanfrancisco_20260911.htm) apply six unadjusted CPI-U rates to one month of spending at August 2025 prices. The rates cover the San Francisco–Oakland–Hayward area. Yearly figures multiply the monthly difference by twelve. The December San Francisco gasoline story has a separate weekly calculation.
-- [VOO](https://www.sec.gov/Archives/edgar/data/36405/000003640526000657/xslFormNPORT-P_X01/primary_doc.xml) and [VUG](https://www.sec.gov/Archives/edgar/data/36405/000003640526000654/xslFormNPORT-P_X01/primary_doc.xml) weights use Sep 30, 2026 holdings reported on Nov 27. These weights may have changed. Eight companies are measured individually. Remaining fund assets and any unclassified balance stay in the total.
-- The [account chart](http://localhost:3000/portfolio) works backward from Dec 18, 2026 balances using six regular-session closing prices and unchanged share counts. It uses each ETF’s own price. Changes exclude dividends, fees and contributions. Other holdings stay flat.
-- The ten annotated [articles](http://localhost:3000/stories) are dated Dec 9–20, 2026. Newer publisher links can appear automatically. Price data, company weights and annotations use a reviewed snapshot. See [Sources](http://localhost:3000/sources) and [How it works](http://localhost:3000/method) for the inputs and calculations.
+Start with `lib/dashboard.ts` for the financial calculations and `lib/outlook-model.ts` for the headline model.
 
-## Project map
-
-| Location | Purpose |
-| --- | --- |
-| `lib/dashboard.ts` | Dated observations, links, decimal calculations, coverage and export |
-| `components/portfolio.tsx`, `components/market.tsx`, `components/briefing.tsx` | Positions, price history, exposure, articles and story calculations |
-| `lib/stories.ts`, `lib/server/press.ts`, `app/api/stories/` | Curated articles, publisher feeds and bounded response cache |
-| `components/workspace.tsx`, `dashboard.tsx`, `editor.tsx` | Tab state, controls, filters, accessible dialogs and validation |
-| `components/outlook.tsx`, `lib/outlook*.ts`, `data/outlook*.json` | Browser inference, model inputs, test results, estimate ranges and observed moves |
-| `components/charts.tsx`, `pictograms.tsx`, `detail.tsx` | Charts, category drawings, fund paths and rent scenarios |
-| `app/sources/`, `app/method/` | Evidence, interactive flowcharts, formulas and correction replay |
-| `lib/engine.ts`, `lib/contracts.ts`, `data/edition.json` | Decimal primitives and original audited records |
-| `lib/server/`, `db/`, `scripts/` | Optional versioned archive, source adapters, ingestion and replay |
-| `tests/` | Calculation, ingestion, editorial, PostgreSQL and browser checks |
-
-The read-only dashboard dataset is available under [GET /api/v1/dashboard](http://localhost:3000/api/v1/dashboard). The optional publication pipeline handles the original three archived topics independently. New dashboard releases require a reviewed snapshot.
-
-## Verify
+## Tests
 
 ```sh
 npm run lint
@@ -66,8 +157,27 @@ npx playwright install chromium
 npm run test:production
 ```
 
-The database test starts its own temporary cluster. After building, run the browser suite alone with `npm run test:e2e`. Set `PW_CHANNEL=chrome` to use installed Chrome. Production tests use port 3249. Screenshots are written to `test-results/`.
+These cover the calculations, model, data import, database and main browser flows, including keyboard use, accessibility checks and screens from 320 to 1440 pixels wide. GitHub Actions runs them on every push.
 
-See [verification](docs/VERIFICATION.md), [operation and deployment](docs/OPERATIONS.md), [artwork](public/art/) and [licenses](docs/licenses/).
+## Privacy
 
-Rishitha Muddana · Exposure
+Balances and pasted headlines stay in the browser tab and disappear when you reload. The app has no accounts, analytics or tracking cookies. The news request sends none of your numbers.
+
+## Data and limits
+
+- **Local prices:** [Bureau of Labor Statistics](https://www.bls.gov/regions/west/news-release/2026/consumerpriceindex_sanfrancisco_20260911.htm) price indexes for the San Francisco area. Your own costs may have changed by a different amount.
+- **Fund weights:** SEC filings for [VOO](https://www.sec.gov/Archives/edgar/data/36405/000003640526000657/xslFormNPORT-P_X01/primary_doc.xml) and [VUG](https://www.sec.gov/Archives/edgar/data/36405/000003640526000654/xslFormNPORT-P_X01/primary_doc.xml), with holdings as of September 30, 2026. Current weights may differ.
+- **Stock prices:** closing prices from December 11 to 18, 2026. They do not update automatically, and returns leave out dividends and fees.
+- **News:** the ten annotated stories are from December 9 to 20, 2026. Newer headlines load from nine public feeds when they are available.
+- **Causes:** a price move after a headline does not mean the headline caused it.
+
+Exposure is a personal project and is not financial advice.
+
+## More documentation
+
+- [How the headline model works](docs/OUTLOOK.md)
+- [Deployment and operations](docs/OPERATIONS.md)
+- [Test record](docs/VERIFICATION.md)
+- [Font and icon licenses](docs/licenses)
+
+Created by Rishitha Muddana.

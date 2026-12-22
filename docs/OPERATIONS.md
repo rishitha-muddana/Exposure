@@ -2,7 +2,7 @@
 
 ## Vercel
 
-Use the App folder containing package.json as the project root. Select Next.js, Node 24.x, `npm ci` and `npm run build`. Keep the default Next.js output. The server routes and per-request CSP nonce require a server runtime. The complete static media files ship under `public/`. Do not run encoders or importers in a web request.
+Use the repository root, which contains package.json, as the project root. Select Next.js, Node 24.x, `npm ci` and `npm run build`. Keep the default Next.js output. The server routes and per-request CSP nonce require a server runtime. The complete static media files ship under `public/`. Do not run encoders or importers in a web request.
 
 Leave `DATA_MODE=packaged` or omit it. Set `PUBLIC_SITE_URL` to the final HTTPS origin without a trailing slash once available for social preview metadata. No database is needed to publish the pinned edition. Check the selected plan's current [runtime support](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions) and [limits](https://vercel.com/docs/functions/limitations). Keep preview and production resources separate.
 
