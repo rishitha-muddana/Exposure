@@ -1,0 +1,233 @@
+{
+  "id": "demo-2026-03-02-v1",
+  "cutoff": "2026-03-02",
+  "prepared": "2026-12-20",
+  "version": "exposure-v1",
+  "adapter": "curated-v1",
+  "editorial": "templates-v1",
+  "sources": [
+    {
+      "id": "voo-2512",
+      "key": "voo",
+      "title": "Vanguard 500 Index Fund",
+      "publisher": "Vanguard",
+      "kind": "N-PORT",
+      "url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000063/xslFormNPORT-P_X01/primary_doc.xml",
+      "accession": "0000036405-26-000063",
+      "locator": "Part C · C.1 issuer and ISIN, C.2 percentage of net assets, C.3 long position",
+      "published": "2026-02-26",
+      "period": "2025-12-31",
+      "revision": "1",
+      "origin": "curated",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "vug-2512",
+      "key": "vug",
+      "title": "Vanguard Growth Index Fund",
+      "publisher": "Vanguard",
+      "kind": "N-PORT",
+      "url": "https://www.sec.gov/Archives/edgar/data/36405/000003640526000067/xslFormNPORT-P_X01/primary_doc.xml",
+      "accession": "0000036405-26-000067",
+      "locator": "Part C · C.1 issuer and ISIN, C.2 percentage of net assets, C.3 long position",
+      "published": "2026-02-26",
+      "period": "2025-12-31",
+      "revision": "1",
+      "origin": "curated",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "amzn-10k-2025",
+      "key": "amazon",
+      "title": "Amazon 2025 annual report",
+      "publisher": "Amazon",
+      "kind": "10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "accession": "0001018724-26-000004",
+      "locator": "Item 7 · Net sales and operating income by segment, full year 2025, AWS and consolidated rows",
+      "published": "2026-02-06",
+      "period": "2025-12-31",
+      "revision": "1",
+      "origin": "curated",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "amzn-release",
+      "key": "announcement",
+      "title": "Amazon full-year results",
+      "publisher": "Amazon",
+      "kind": "Earnings release",
+      "url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Fourth-Quarter-Results/",
+      "locator": "Full year 2025 · Financial highlights",
+      "published": "2026-02-05",
+      "period": "2025-12-31",
+      "revision": "1",
+      "origin": "curated"
+    },
+    {
+      "id": "msft-release",
+      "key": "microsoft",
+      "title": "Microsoft FY26 second quarter",
+      "publisher": "Microsoft",
+      "kind": "Earnings release",
+      "url": "https://www.microsoft.com/en-us/Investor/earnings/FY-2026-Q2/press-release-webcast",
+      "locator": "Opening financial results · Revenue and operating income, year-over-year comparison",
+      "published": "2026-01-28",
+      "period": "2025-12-31",
+      "revision": "1",
+      "origin": "curated",
+      "retrieved": "2026-12-20"
+    },
+    {
+      "id": "sea-2512",
+      "key": "seattle",
+      "title": "Seattle–Tacoma–Bellevue CPI-U",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "kind": "CPI-U",
+      "url": "https://www.bls.gov/regions/west/news-release/2026/consumerpriceindex_seattle_20260113.htm",
+      "locator": "Table 1 · Food at home, percent change from December 2024, unadjusted",
+      "published": "2026-01-13",
+      "period": "2025-12-31",
+      "revision": "1",
+      "origin": "curated",
+      "retrieved": "2026-12-20"
+    }
+  ],
+  "weights": [
+    {
+      "id": "h-voo-amzn-2512",
+      "issuer": "amzn",
+      "fund": "voo",
+      "pct": "3.839005155546",
+      "source": "voo-2512",
+      "instrument": "US0231351067",
+      "scope": "long_common_equity",
+      "unit": "percent"
+    },
+    {
+      "id": "h-voo-msft-2512",
+      "issuer": "msft",
+      "fund": "voo",
+      "pct": "6.145339407662",
+      "source": "voo-2512",
+      "instrument": "US5949181045",
+      "scope": "long_common_equity",
+      "unit": "percent"
+    },
+    {
+      "id": "h-vug-amzn-2512",
+      "issuer": "amzn",
+      "fund": "vug",
+      "pct": "4.578685639607",
+      "source": "vug-2512",
+      "instrument": "US0231351067",
+      "scope": "long_common_equity",
+      "unit": "percent"
+    },
+    {
+      "id": "h-vug-msft-2512",
+      "issuer": "msft",
+      "fund": "vug",
+      "pct": "10.63702381518",
+      "source": "vug-2512",
+      "instrument": "US5949181045",
+      "scope": "long_common_equity",
+      "unit": "percent"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "awsSales",
+      "value": "128725",
+      "unit": "usd_millions",
+      "source": "amzn-10k-2025",
+      "start": "2025-01-01"
+    },
+    {
+      "id": "sales",
+      "value": "716924",
+      "unit": "usd_millions",
+      "source": "amzn-10k-2025",
+      "start": "2025-01-01"
+    },
+    {
+      "id": "awsIncome",
+      "value": "45606",
+      "unit": "usd_millions",
+      "source": "amzn-10k-2025",
+      "start": "2025-01-01"
+    },
+    {
+      "id": "income",
+      "value": "79975",
+      "unit": "usd_millions",
+      "source": "amzn-10k-2025",
+      "start": "2025-01-01"
+    },
+    {
+      "id": "revenue",
+      "value": "81.3",
+      "unit": "usd_billions",
+      "source": "msft-release",
+      "start": "2025-10-01"
+    },
+    {
+      "id": "growth",
+      "value": "17",
+      "unit": "percent",
+      "source": "msft-release",
+      "start": "2025-10-01"
+    },
+    {
+      "id": "operating",
+      "value": "38.3",
+      "unit": "usd_billions",
+      "source": "msft-release",
+      "start": "2025-10-01"
+    },
+    {
+      "id": "food",
+      "value": "1.5",
+      "unit": "percent",
+      "source": "sea-2512",
+      "start": "2024-12-31"
+    }
+  ],
+  "events": [
+    {
+      "id": "amazon-fy2025",
+      "key": "amzn",
+      "source": "amzn-release",
+      "metrics": [
+        "awsSales",
+        "sales",
+        "awsIncome",
+        "income"
+      ],
+      "mode": "template",
+      "variant": 0
+    },
+    {
+      "id": "microsoft-fy26-q2",
+      "key": "msft",
+      "source": "msft-release",
+      "metrics": [
+        "revenue",
+        "growth",
+        "operating"
+      ],
+      "mode": "template",
+      "variant": 0
+    },
+    {
+      "id": "seattle-groceries-2025-12",
+      "key": "sea",
+      "source": "sea-2512",
+      "metrics": [
+        "food"
+      ],
+      "mode": "template",
+      "variant": 0
+    }
+  ]
+}

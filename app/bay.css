@@ -1,0 +1,1238 @@
+/* The daily briefing */
+:root {
+  --ink: #111c35;
+  --blue: #254bce;
+  --line: #dfe5ef;
+  --muted: #566680;
+  background: #f5f7fb;
+}
+.mast .bar {
+  gap: clamp(20px, 3.7vw, 54px);
+  height: 72px;
+}
+.mast nav {
+  gap: clamp(15px, 2.1vw, 33px);
+}
+.mastactions {
+  margin-left: auto;
+  gap: 11px;
+}
+.mastactions .button {
+  font-size: 13px;
+  min-height: 39px;
+  border-radius: 10px;
+}
+.mastactions select {
+  min-height: 37px;
+}
+.mastactions .button.primary {
+  padding: 8px 15px;
+}
+.brand {
+  font-weight: 760;
+}
+.asof {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #53637a;
+  font-size: 13px;
+  font-weight: 510;
+}
+.panel {
+  box-shadow:
+    0 2px 3px #19284a04,
+    0 6px 22px #19284a03;
+}
+.leadgrid,
+.portgrid {
+  display: grid;
+  grid-template-columns: 1.57fr 1fr;
+  gap: 20px;
+}
+.art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.textlink:hover svg {
+  transform: translateX(2px);
+}
+.textlink svg {
+  transition: transform 0.2s;
+}
+.account {
+  padding: 21px 24px 19px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.account h2 {
+  font-size: 17px;
+  gap: 8px;
+}
+.account h2 svg,
+.wire h2 svg {
+  color: #3158ee;
+  width: 19px;
+  height: 19px;
+}
+.valuation {
+  font-size: clamp(27px, 2.8vw, 38px);
+  font-weight: 665;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+  margin: 16px 0 6px;
+  overflow-wrap: anywhere;
+}
+.daily {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+.daily b {
+  display: flex;
+  align-items: center;
+  font-size: 13.5px;
+  gap: 3px;
+}
+.daily svg {
+  stroke-width: 2.4;
+}
+.historyline {
+  width: 100%;
+  height: 88px;
+  overflow: visible;
+}
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 480;
+}
+.token {
+  height: 9px;
+  width: 9px;
+  flex-shrink: 0;
+}
+.dailylist {
+  margin: 24px 0;
+}
+.dailylist h2 {
+  font-size: 20px;
+  letter-spacing: -0.037em;
+}
+.compactnews,
+.allnews {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.storytile {
+  display: grid;
+  grid-template-columns: 94px 1fr;
+  align-items: center;
+  text-align: left;
+  background: white;
+  border-radius: 15px;
+  padding: 12px 14px 12px 12px;
+  border: 1px solid var(--line);
+  gap: 14px;
+  min-height: 122px;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.storytile:hover,
+.related:hover {
+  border-color: #b3c7fb;
+  box-shadow: 0 6px 20px #2649860d;
+}
+.thumb {
+  height: 96px;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+.thumb .art {
+  object-position: 74% center;
+  transition: transform 0.4s;
+}
+.thumb .road {
+  object-position: 93% center;
+}
+.storytile:hover .art {
+  transform: scale(1.05);
+}
+.newsinfo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+}
+.newsinfo small {
+  font-size: 11.5px;
+}
+.newsinfo b {
+  font-size: 14.5px;
+  font-weight: 635;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.exposed {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 595;
+  color: var(--blue);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+.exposed svg {
+  width: 14px;
+  height: 14px;
+}
+.presssymbol {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(138deg, #263d88, #87b1f9);
+  position: relative;
+  isolation: isolate;
+}
+.presssymbol:before {
+  content: '';
+  height: 150%;
+  width: 85%;
+  transform: rotate(38deg);
+  position: absolute;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff25 0px,
+    #ffffff25 1.5px,
+    transparent 1.5px,
+    transparent 9px
+  );
+  z-index: -1;
+}
+.presssymbol.msft {
+  background: linear-gradient(130deg, #372478, #a284ee);
+}
+.presssymbol.meta {
+  background: linear-gradient(150deg, #0b376c, #459fee);
+}
+.presssymbol.amzn {
+  background: linear-gradient(140deg, #ac5524, #f6bd53);
+}
+.presssymbol.nflx {
+  background: linear-gradient(130deg, #62122f, #e22e4e);
+}
+.presssymbol .ticker {
+  border: 1px solid #ffffff50 !important;
+  box-shadow: 0 6px 16px #08112426;
+  width: 53px;
+  height: 53px;
+  background: white;
+  letter-spacing: -0.02em;
+  font-size: 14px;
+  border-radius: 15px;
+}
+.charts {
+  grid-template-columns: 1.06fr 1fr;
+}
+.chart {
+  padding: 21px 24px;
+  min-height: 360px;
+}
+.chart .figure {
+  font-size: clamp(28px, 6.1cqw, 36px);
+}
+.chart .bars {
+  min-height: 191px;
+}
+.chart .bars:has(.down) {
+  min-height: 207px;
+}
+.inside {
+  padding: 22px 25px;
+  min-width: 0;
+}
+.inside p,
+.inventory p,
+.wire p,
+.editorNote p,
+.why + p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 10px 0;
+  color: var(--muted);
+}
+.legend {
+  display: flex;
+  gap: 17px;
+  margin: 15px 0 6px;
+}
+.legend span {
+  font-size: 12px;
+}
+.legend span:last-child:nth-child(3) {
+  margin-left: auto;
+}
+.own {
+  background: #335cf3;
+}
+.via {
+  background: #2ab69e;
+}
+.exposures button {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  grid-template-columns: 19% 1fr 10% 19% 15px;
+  width: 100%;
+  padding: 12px 0;
+  min-height: 57px;
+  text-align: right;
+  border-bottom: 1px solid #edf0f6;
+}
+.exposures button:first-child {
+  border-top: 1px solid #edf0f6;
+}
+.exposures button:hover,
+.invrows button:hover,
+.fundrows button:hover,
+.costline:hover {
+  background: #f5f8ff;
+}
+.exposures button > span:first-child {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+}
+.exposures button b {
+  font-weight: 560;
+}
+.exposures .ticker {
+  width: 40px;
+  height: 34px;
+  font-size: 10.5px;
+}
+.exposures button svg,
+.invrows button svg.lucide,
+.fundrows button svg,
+.costline svg.lucide {
+  color: #8392a8;
+  width: 15px;
+}
+.portion {
+  display: grid;
+  text-align: left;
+  gap: 6px;
+}
+.parts {
+  display: flex;
+  gap: 1px;
+  height: 11px;
+  background: #edf1f7;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.parts i {
+  transition: width 0.38s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.portgrid {
+  grid-template-columns: 1fr 1.13fr;
+}
+.porttabs {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin: 22px 0 16px;
+  border-bottom: 1px solid #d7e0ef;
+}
+.porttabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 575;
+  padding: 12px 0;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+}
+.porttabs button[aria-pressed='true'] {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.porttabs b {
+  background: #e7edfb;
+  border-radius: 6px;
+  padding: 0 5px;
+  font-size: 12px;
+}
+.inventory {
+  padding: 23px 26px;
+}
+.invrows {
+  margin-top: 18px;
+}
+.invrows > button,
+.invrows > div {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 33% 11% 16% 15% 1fr 18px;
+  align-items: center;
+  text-align: right;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding: 13px 9px;
+  font-weight: 540;
+}
+.invrows > div:first-child {
+  font-size: 12px;
+  color: var(--muted);
+  background: #f6f8fc;
+}
+.invrows > div:last-child {
+  font-size: 16px;
+  border: none;
+}
+.invrows > * > :first-child {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  text-align: left;
+}
+.invrows span,
+.invrows strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.invrows .ticker,
+.fundrows .ticker {
+  width: 43px;
+  background: #f4f7ff;
+}
+.voo {
+  color: #2049ba;
+}
+.vug {
+  color: #6737b5;
+}
+.invrows .ticker.voo {
+  background: #dfeaff;
+}
+.invrows .ticker.vug {
+  background: #efe8ff;
+}
+.microline {
+  width: min(100%, 113px);
+  height: 36px;
+}
+.inventory p {
+  margin-bottom: 0;
+}
+.balance {
+  max-width: 460px;
+  margin: 18px 0 0 auto;
+}
+.why {
+  margin: 17px 0;
+}
+.why + p {
+  max-width: 680px;
+}
+.fundrows button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 43px 1fr 0.9fr 1fr 14px;
+  gap: 7px;
+  align-items: center;
+  text-align: right;
+  min-height: 59px;
+  border-bottom: 1px solid var(--line);
+}
+.fundrows button b {
+  text-align: left;
+  font-size: 13px;
+}
+.fundrows .between {
+  padding-top: 12px;
+}
+.back {
+  margin-right: 13px;
+  color: var(--blue);
+  padding: 4px;
+}
+.detailhead .textlink {
+  margin-left: auto;
+}
+.detail .valuation {
+  margin: 0;
+}
+.related {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid var(--line);
+  padding: 13px 15px;
+  text-align: left;
+  border-radius: 11px;
+}
+.related > svg:first-child {
+  color: var(--blue);
+}
+.related > svg:last-child {
+  margin-left: auto;
+}
+.inlinechart {
+  padding: 6px 0;
+}
+.inlinechart .historyline {
+  height: 65px;
+}
+.editorNote {
+  margin-top: 20px;
+  padding: 13px;
+  background: var(--tint);
+  border-radius: 12px;
+}
+.editorNote p {
+  margin: 4px 0 0;
+}
+.sheet form {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 64px);
+}
+.sheetfoot {
+  margin-top: auto;
+}
+.detailhead h2 {
+  display: block;
+}
+.allnews {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.long {
+  grid-template-columns: 28% 1fr;
+  gap: 19px;
+  padding: 16px;
+}
+.long .thumb {
+  height: 100%;
+  min-height: 135px;
+}
+.long .newsinfo b {
+  font-size: 17px;
+}
+.long .exposed {
+  font-size: 13px;
+}
+.synopsis {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.wire {
+  margin-top: 20px;
+  padding: 24px;
+}
+.wireitem {
+  padding: 14px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+}
+.wireitem small {
+  margin-bottom: 4px;
+}
+.wireitem button {
+  color: var(--ink);
+  font-weight: 560;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.wireitem button:hover {
+  color: var(--blue);
+}
+.article {
+  gap: 16px;
+}
+.article h2 {
+  margin-top: 6px;
+  font-size: 26px;
+  line-height: 1.19;
+}
+.article .banner {
+  margin: -24px calc(-1 * var(--pad)) 5px;
+  height: 185px;
+}
+.storysources {
+  display: flex;
+  gap: 15px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.quickmath {
+  background: #f2f6ff;
+  border-radius: 12px;
+  padding: 18px;
+}
+.quickmath .valuation {
+  margin: 9px 0;
+  font-size: 31px;
+}
+.quickmath .valuation small {
+  display: inline;
+  font-size: 15px;
+  font-weight: 460;
+  letter-spacing: 0;
+}
+.quickmath p {
+  margin: 8px 0;
+  font-size: 13px;
+}
+.quickmath .between span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.costline {
+  display: grid;
+  grid-template-columns: 33px 1fr 1.3fr 1fr 14px;
+  gap: 6px;
+  text-align: right;
+  width: 100%;
+  align-items: center;
+  border-top: 1px solid #dfe6f1;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.costline b {
+  text-align: left;
+}
+.costline .object {
+  width: 30px;
+  height: 30px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inlinechart .series {
+    stroke-dasharray: 1;
+    animation: trace 0.95s cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+  .parts i {
+    transform-origin: left;
+    animation: reveal 0.52s ease-out;
+  }
+  .flow path {
+    animation: inkIn 0.6s ease;
+  }
+}
+@keyframes inkIn {
+  from {
+    opacity: 0.25;
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes reveal {
+  from {
+    transform: scaleX(0.05);
+  }
+}
+
+.mast nav a {
+  white-space: nowrap;
+}
+.exposures span,
+.parts,
+.exposures strong,
+.balance b,
+.valuation,
+.fundrows b,
+.fundrows strong,
+.quickmath strong,
+.invrows b {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1230px) {
+  .mast .bar {
+    gap: 27px;
+  }
+  .mast nav {
+    gap: 20px;
+  }
+  .mast nav a {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .inside {
+    padding: 20px;
+  }
+  .compactnews {
+    gap: 12px;
+  }
+  .storytile:not(.long) {
+    grid-template-columns: 78px 1fr;
+    gap: 11px;
+  }
+  .storytile:not(.long) .newsinfo b {
+    font-size: 13.5px;
+  }
+  .storytile:not(.long) .exposed {
+    font-size: 11.5px;
+  }
+  .storytile:not(.long) .thumb {
+    height: 87px;
+  }
+  .invrows > button,
+  .invrows > div {
+    font-size: 13px;
+  }
+}
+@media (max-width: 1120px) {
+  .mast .bar {
+    gap: 22px;
+  }
+  .mast nav {
+    gap: 17px;
+  }
+  .mast .brand {
+    font-size: 21px;
+    gap: 7px;
+  }
+  .mast nav a svg {
+    display: none;
+  }
+  .leadgrid,
+  .portgrid {
+    gap: 14px;
+  }
+  .leadgrid {
+    grid-template-columns: 1.45fr 1fr;
+  }
+  .account {
+    padding: 19px;
+  }
+  .account h2 {
+    font-size: 15.5px;
+  }
+  .account .textlink {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .account .between {
+    gap: 6px;
+  }
+  .valuation {
+    font-size: 31px;
+  }
+  .inside h2 {
+    font-size: 17px;
+  }
+  .chart {
+    padding: 20px;
+  }
+  .storytile.long {
+    grid-template-columns: 24% 1fr;
+    padding: 14px;
+    gap: 12px;
+  }
+}
+@media (max-width: 975px) {
+  .mast .bar {
+    display: grid;
+    height: auto;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 58px 42px;
+    gap: 0;
+  }
+  .mast nav {
+    grid-row: 2;
+    grid-column: 1/3;
+    justify-content: flex-start;
+    gap: 32px;
+  }
+  .mast nav a svg {
+    display: block;
+  }
+  .mastactions {
+    grid-row: 1;
+    grid-column: 2;
+    width: auto;
+  }
+  .leadgrid {
+    grid-template-columns: 1.3fr 1fr;
+  }
+  .compactnews {
+    gap: 10px;
+  }
+  .storytile:not(.long) {
+    grid-template-columns: 63px 1fr;
+    padding: 9px;
+    gap: 9px;
+  }
+  .storytile:not(.long) .thumb {
+    height: 79px;
+  }
+  .storytile:not(.long) .newsinfo small {
+    font-size: 10px;
+  }
+  .storytile:not(.long) .newsinfo b {
+    font-size: 12.5px;
+  }
+  .storytile:not(.long) .exposed {
+    font-size: 11px;
+  }
+  .inside {
+    padding: 17px 14px;
+  }
+  .inventory {
+    padding: 17px 15px;
+  }
+}
+@media (max-width: 860px) {
+  .leadgrid,
+  .portgrid,
+  .charts,
+  .allnews {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .account h2 {
+    font-size: 17px;
+  }
+  .account .valuation {
+    margin-top: 12px;
+  }
+  .account .textlink {
+    font-size: 13px;
+  }
+  .account {
+    padding: 18px 22px;
+  }
+  .compactnews {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .storytile:not(.long) {
+    grid-template-columns: 86px 1fr;
+    gap: 14px;
+    min-height: 93px;
+    padding: 10px;
+  }
+  .storytile:not(.long) .thumb {
+    height: 78px;
+  }
+  .storytile:not(.long) .newsinfo small,
+  .storytile:not(.long) .exposed {
+    font-size: 12px;
+  }
+  .storytile:not(.long) .newsinfo b {
+    font-size: 15px;
+  }
+  .dailylist {
+    margin: 18px 0;
+  }
+  .dailylist h2 {
+    font-size: 18px;
+  }
+  .inside {
+    padding: 20px;
+  }
+  .chart {
+    min-height: 0;
+    padding: 19px;
+  }
+  .invrows > div,
+  .invrows > button {
+    grid-template-columns: 1fr 11% 17% 20% 12px;
+    gap: 7px;
+    padding: 13px 0;
+  }
+  .invrows > * > :nth-child(3) {
+    display: none;
+  }
+  .invrows > * > :first-child {
+    gap: 8px;
+  }
+  .invrows small {
+    font-size: 11px;
+  }
+  .exposures button {
+    grid-template-columns: 26% 1fr 13% 18% 14px;
+    gap: 7px;
+    font-size: 13px;
+  }
+  .mastactions {
+    width: auto;
+  }
+  .mast nav {
+    justify-content: space-between;
+    gap: 7px;
+  }
+}
+@media (max-width: 650px) {
+  .mastactions {
+    gap: 6px;
+  }
+  .mast .bar {
+    grid-template-rows: 54px 40px;
+  }
+  .mast nav a svg {
+    display: none;
+  }
+  .mast nav a {
+    font-size: 12px;
+  }
+  .mast .brand {
+    font-size: 19px;
+    gap: 4px;
+  }
+  .mast .brand svg {
+    width: 26px;
+  }
+  .mastactions .button {
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .mastactions .button.primary {
+    padding: 7px 9px;
+    gap: 6px;
+  }
+  .account {
+    padding: 17px;
+  }
+  .inventory {
+    padding: 15px 12px;
+  }
+  .inventory h2 {
+    font-size: 16px;
+  }
+  .invrows > div,
+  .invrows > button {
+    grid-template-columns: 1fr 24% 25% 12px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .invrows > div:first-child {
+    font-size: 11px;
+  }
+  .invrows > * > :nth-child(2) {
+    display: none;
+  }
+  .invrows > div:last-child {
+    font-size: 12px;
+  }
+  .invrows .ticker {
+    width: 35px;
+    height: 36px;
+    font-size: 9px;
+  }
+  .invrows > * > :first-child {
+    gap: 6px;
+  }
+  .inside .legend span:last-child:nth-child(3) {
+    display: none;
+  }
+  .wireitem {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .wire {
+    padding: 17px;
+  }
+  .wire h2 {
+    font-size: 17px;
+  }
+  .wireitem button {
+    color: var(--blue);
+  }
+  .quickmath {
+    padding: 13px;
+  }
+  .article .banner {
+    margin-top: -18px;
+    height: 154px;
+  }
+  .article h2 {
+    font-size: 23px;
+  }
+  .costline {
+    grid-template-columns: 26px 1fr 1.5fr 1fr 11px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .fundrows button {
+    grid-template-columns: 39px 1fr 0.84fr 1fr 11px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .fundrows button b {
+    font-size: 12px;
+  }
+  .fundrows .ticker {
+    width: 36px;
+    height: 36px;
+    font-size: 10px;
+  }
+  .sheet .editorNote {
+    display: none;
+  }
+}
+@media (max-width: 505px) {
+  .mastactions .button.primary {
+    font-size: 0;
+    gap: 0;
+    width: 37px;
+    height: 36px;
+  }
+  .mastactions .button.primary svg {
+    width: 18px;
+    height: 18px;
+  }
+  .mast .bar {
+    grid-template-columns: 1fr auto;
+  }
+  .mast nav a {
+    font-size: 11.5px;
+    letter-spacing: -0.024em;
+  }
+  .mast nav {
+    gap: 5px;
+  }
+  .account .between {
+    gap: 5px;
+  }
+  .account .valuation {
+    font-size: 31px;
+  }
+  .account h2 {
+    font-size: 15.5px;
+    gap: 6px;
+  }
+  .account h2 svg {
+    width: 16px;
+  }
+  .account .textlink {
+    font-size: 12px;
+  }
+  .daily {
+    font-size: 11.5px;
+  }
+  .daily b {
+    font-size: 12px;
+  }
+  .storytile:not(.long),
+  .storytile.long {
+    grid-template-columns: 77px 1fr;
+    gap: 11px;
+    min-height: 99px;
+    padding: 10px;
+  }
+  .storytile:not(.long) .thumb,
+  .storytile.long .thumb {
+    height: 82px;
+    min-height: 0;
+  }
+  .storytile:not(.long) .newsinfo b,
+  .storytile.long .newsinfo b {
+    font-size: 13.5px;
+  }
+  .storytile:not(.long) .newsinfo small,
+  .storytile:not(.long) .exposed,
+  .storytile.long .exposed {
+    font-size: 11.5px;
+  }
+  .long .synopsis {
+    grid-column: 1/-1;
+    font-size: 12px;
+  }
+  .long .newsinfo {
+    gap: 4px;
+  }
+  .storytile.long {
+    align-items: start;
+  }
+  .inside,
+  .chart {
+    padding: 16px;
+  }
+  .chart .figure {
+    font-size: 29px;
+  }
+  .porttabs {
+    margin: 9px 0 12px;
+    gap: 15px;
+  }
+  .porttabs button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .inventory .between {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .invrows .ticker {
+    display: none;
+  }
+  .invrows > div,
+  .invrows > button {
+    grid-template-columns: 1fr 24% 26% 10px;
+    gap: 4px;
+  }
+  .invrows strong,
+  .invrows > div:last-child {
+    font-size: 12px;
+  }
+  .invrows span {
+    font-size: 11px;
+  }
+  .invrows button span b {
+    font-size: 12px;
+  }
+  .invrows small {
+    font-size: 10px;
+  }
+  .invrows .lucide {
+    width: 12px;
+  }
+  .inside h2 {
+    font-size: 16px;
+  }
+  .subpage {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 365px) {
+  .mast nav a {
+    font-size: 10.5px;
+  }
+  .mast .brand {
+    font-size: 17px;
+  }
+  .mast .brand svg {
+    width: 22px;
+  }
+  .account {
+    padding: 13px;
+  }
+  .account h2 svg {
+    display: none;
+  }
+  .account h2 {
+    font-size: 14px;
+  }
+  .account .textlink {
+    font-size: 11px;
+  }
+  .account .valuation {
+    font-size: 27px;
+  }
+  .chart {
+    padding: 14px 10px;
+  }
+  .chart .figure {
+    font-size: 26px;
+  }
+  .inside {
+    padding: 13px;
+  }
+  .inside h2 {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .inside .exposures button > span:first-child {
+    gap: 4px;
+  }
+  .valuation {
+    font-size: 27px;
+  }
+  .costline {
+    grid-template-columns: 1fr 1.35fr 0.95fr 11px;
+  }
+  .costline svg.object {
+    display: none;
+  }
+  .fundrows button {
+    grid-template-columns: 1fr 0.85fr 1fr 12px;
+  }
+  .fundrows button .ticker {
+    display: none;
+  }
+}
+.tickertext {
+  display: none;
+}
+@media (max-width: 505px) {
+  .tickertext {
+    display: inline;
+  }
+}
+.fresh .external {
+  display: inline;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.33;
+  font-weight: 630;
+  overflow-wrap: anywhere;
+}
+.fresh .external svg {
+  display: inline;
+  margin-left: 4px;
+}
+.fresh .exposed {
+  text-align: left;
+}
+.fresh .external:hover,
+.fresh button:hover {
+  text-decoration: underline;
+}
+.portgrid {
+  row-gap: 0;
+}
+.positionspane {
+  min-width: 0;
+  grid-column: 1/-1;
+}
+#positions {
+  scroll-margin-top: 87px;
+}
+@media (max-width: 860px) {
+  #positions {
+    scroll-margin-top: 106px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .invrows button,
+  .exposures button {
+    transition: background 0.2s;
+  }
+  .parts i {
+    transition: width 0.42s ease-out;
+  }
+  .chart .column {
+    transition:
+      height 0.42s ease-out,
+      bottom 0.42s ease-out;
+  }
+}

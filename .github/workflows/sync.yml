@@ -1,0 +1,36 @@
+name: Refresh approved public data
+on:
+  schedule:
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: exposure-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && vars.EXPOSURE_SYNC == 'enabled'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run data:verify
+      - run: npm run data:sync -- --mode sync
+        env:
+          SYNC_TARGET: production
+          WORKER_DATABASE_URL: ${{ secrets.WORKER_DATABASE_URL }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          EDITORIAL_MODE: ${{ vars.EDITORIAL_MODE }}
+          EDITORIAL_API_KEY: ${{ secrets.EDITORIAL_API_KEY }}
+          EDITORIAL_MODEL: ${{ vars.EDITORIAL_MODEL }}
+          EDITORIAL_MAX_CALLS: ${{ vars.EDITORIAL_MAX_CALLS }}
+          EDITORIAL_MAX_COST_USD: ${{ vars.EDITORIAL_MAX_COST_USD }}
+          EDITORIAL_CALL_CEILING_USD: ${{ vars.EDITORIAL_CALL_CEILING_USD }}
+
