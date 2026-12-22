@@ -1,16 +1,34 @@
+<div align="center">
+
+<img src="app/icon.svg" width="88" alt="Exposure logo">
+
 # Exposure
+
+**See how news and local prices affect your budget and investments.**
+
+[Demo](#demo) · [Features](#features) · [Getting started](#getting-started) · [How it works](#how-it-works) · [Accuracy](#how-accurate-are-the-estimates) · [Documentation](#documentation)
+
+<a href="https://github.com/rishitha-muddana/Exposure/actions/workflows/verify.yml"><img alt="Test status" src="https://github.com/rishitha-muddana/Exposure/actions/workflows/verify.yml/badge.svg"></a>
+<img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs&logoColor=white">
+<img alt="React 19" src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white">
+<img alt="TypeScript 5" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white">
+<img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-5FA04E?logo=nodedotjs&logoColor=white">
+
+<img src="public/dashboard.png" width="900" alt="Exposure dashboard with a San Francisco budget and a sample portfolio">
+
+</div>
 
 Exposure is a web dashboard that shows how much a news story or a local price change could affect one household's money. It takes the balances you enter, works out how much is tied to each company or expense, and shows the calculation behind every result.
 
-![Exposure dashboard with a San Francisco budget and a sample portfolio](public/dashboard.png)
+## Demo
 
-## Demo video
+<div align="center">
+<a href="Exposure.mp4"><img src="docs/images/demo.gif" width="800" alt="Clip from the demo: past moves after similar headlines, Amazon exposure across shares and funds, and the estimated dollar change"></a>
+</div>
 
-[![Opening frame of the Exposure demo video](docs/images/video.jpg)](Exposure.mp4)
+This clip shows how an Amazon headline becomes a dollar estimate. The [full one-minute video](Exposure.mp4) also covers rent and gasoline in a monthly budget. It is 77 MB, so you may need to download it to watch it.
 
-The [one-minute demo](Exposure.mp4) follows an Amazon headline through a portfolio, then compares rent and gasoline in a monthly budget. The file is 77 MB, so you may need to download it to watch it.
-
-## The problem
+## Why Exposure?
 
 Percentages in the news are hard to apply to your own finances.
 
@@ -19,31 +37,65 @@ Percentages in the news are hard to apply to your own finances.
 
 Exposure does this math for both cases and lets you replace the sample numbers with your own.
 
-## What you can do
+## Features
 
-| Page | What it shows |
-| --- | --- |
-| **Dashboard** | Budget change, portfolio value, featured stories and all 14 calculations |
-| **Portfolio** | Your holdings, returns compared with VOO, and total exposure to each company |
-| **Stories** | Ten annotated articles, recent publisher headlines and an estimate for each stock story |
-| **Sources** | The price data, fund filings and articles behind the numbers |
-| **How it works** | Interactive diagrams that trace a story to a dollar amount |
+- **Total company exposure:** adds your direct shares to the portion held through VOO and VUG
+- **Local cost changes:** applies San Francisco area price changes to six monthly expenses
+- **Headline estimates:** shows how a stock moved after similar headlines, with the range and every match
+- **What-if scenarios:** test a different price move, or hold your rent flat
+- **Your own numbers:** edit any balance or expense, or start from a blank form
+- **Your own headlines:** paste one for any of the eight tracked companies
+- **Visible math:** every result links to its calculation and source, and exports to CSV
+- **Private by design:** your balances never leave the browser tab
 
-You can also:
+<table>
+<tr>
+<td width="50%"><img src="docs/images/exposure.png" alt="Portfolio page showing Amazon exposure from direct shares and two funds"></td>
+<td width="50%"><img src="docs/images/estimate.png" alt="Amazon story showing the estimate, range and recorded result"></td>
+</tr>
+<tr>
+<td align="center"><b>Portfolio:</b> one company across shares and funds</td>
+<td align="center"><b>Stories:</b> a headline turned into an estimate</td>
+</tr>
+</table>
 
-- Edit every balance and expense, or start from a blank form
-- Test a different price move, or see your budget with rent held flat
-- Paste your own headline for one of the eight tracked companies
-- Export the calculations and their sources as a CSV
+## Getting started
 
-## How the numbers work
+### Requirements
+
+- Node.js 24
+- npm 11
+
+You don't need any API keys, a database or paid data.
+
+### Installation
+
+```sh
+git clone https://github.com/rishitha-muddana/Exposure.git
+cd Exposure
+npm ci
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+### Production build
+
+```sh
+npm run build
+npm start
+```
+
+## How it works
 
 ### Company exposure
 
 Many people own the same company twice: directly and through funds. Exposure adds both parts together.
 
 ```text
-exposure = direct shares + (VOO balance × company weight) + (VUG balance × company weight)
+exposure = direct shares
+         + VOO balance × company weight
+         + VUG balance × company weight
 ```
 
 For Amazon in the sample portfolio:
@@ -54,8 +106,6 @@ For Amazon in the sample portfolio:
 | Through VOO | $1,668.67 |
 | Through VUG | $1,064.90 |
 | **Total** | **$6,733.57** |
-
-![Portfolio page showing Amazon exposure from direct shares and two funds](docs/images/exposure.png)
 
 The app tracks NVIDIA, Apple, Microsoft, Amazon, Tesla, Meta, Broadcom and Netflix. Fund weights come from Vanguard's SEC filings.
 
@@ -84,8 +134,6 @@ For a stock story, the app looks at how that stock moved after similar headlines
 
 For "Amazon adds creators and podcasts to Fire TV," the average move was +0.44%, or +$29.63 on the sample stake. The middle half of past moves ran from −0.75% to +1.77%.
 
-![Amazon story showing the estimate, range and recorded result](docs/images/estimate.png)
-
 The model is a nearest-neighbor search over 6,012 company sessions from 2012 to April 2020. It runs entirely in the browser.
 
 ## How accurate are the estimates?
@@ -98,26 +146,6 @@ The model is a nearest-neighbor search over 6,012 company sessions from 2012 to 
 | Average error | 2.065 points | 2.011 points (always guess "no change") |
 
 The model did worse than both baselines across the 885 cases where it gave an estimate. That is why the app labels its estimates "Low confidence" and shows the range and the individual matches. Exposure is useful for seeing how much money is tied to a company, not for predicting its price. The full method is in [docs/OUTLOOK.md](docs/OUTLOOK.md).
-
-## Run it locally
-
-You need Node.js 24 and npm 11. The app needs no API keys, database or paid data.
-
-```sh
-git clone https://github.com/rishitha-muddana/Exposure.git
-cd Exposure
-npm ci
-npm run dev
-```
-
-Then open http://localhost:3000.
-
-For a production build:
-
-```sh
-npm run build
-npm start
-```
 
 ## Built with
 
@@ -133,19 +161,19 @@ npm start
 
 ```text
 app/          Pages, styles and API routes
-components/   Dashboard, portfolio, stories, charts and editor
-lib/          Calculations, headline model and story data
-lib/server/   News feeds, data sources and archive storage
-data/         Saved model, test results and archived records
-scripts/      Model training, data updates and benchmarks
-db/           PostgreSQL migration for the optional archive
-tests/        Unit, integration and browser tests
-docs/         Model, deployment and testing notes
+components/   Dashboard, charts and editor
+lib/          Calculations and headline model
+lib/server/   Feeds, sources and storage
+data/         Saved model and test results
+scripts/      Model training and data updates
+db/           Optional PostgreSQL archive
+tests/        Unit, database and browser tests
+docs/         Model and deployment notes
 ```
 
 Start with `lib/dashboard.ts` for the financial calculations and `lib/outlook-model.ts` for the headline model.
 
-## Tests
+## Testing
 
 ```sh
 npm run lint
@@ -171,13 +199,16 @@ Balances and pasted headlines stay in the browser tab and disappear when you rel
 - **News:** the ten annotated stories are from December 9 to 20, 2026. Newer headlines load from nine public feeds when they are available.
 - **Causes:** a price move after a headline does not mean the headline caused it.
 
-Exposure is a personal project and is not financial advice.
+> [!NOTE]
+> Exposure is a personal project and is not financial advice.
 
-## More documentation
+## Documentation
 
 - [How the headline model works](docs/OUTLOOK.md)
 - [Deployment and operations](docs/OPERATIONS.md)
 - [Test record](docs/VERIFICATION.md)
 - [Font and icon licenses](docs/licenses)
 
-Created by Rishitha Muddana.
+## Author
+
+**Rishitha Muddana**: [Portfolio](https://rishitha-muddana.github.io/) · [GitHub](https://github.com/rishitha-muddana)
