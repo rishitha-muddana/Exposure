@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Download, ChevronRight, ArrowUpDown, ArrowDown, ArrowUp, ArrowRight } from 'lucide-react'
 import { day, exportCsv, phrase, formula, type Entry, type Topic } from '@/lib/dashboard'
 import { money } from '@/lib/engine'
+import { base, calendar } from '@/lib/site'
 import { useDesk, type Select } from './workspace'
 import { Picture } from './pictograms'
 import { Budget } from './charts'
@@ -14,8 +15,10 @@ const filters = [
   ['stock', 'Investments'],
 ] as const
 
-export function Dashboard({ date, today }: { date: string; today: string }) {
+export function Dashboard(published: { date: string; today: string }) {
   const { select } = useDesk()
+  // A static page would otherwise show the day it was published.
+  const { date, today } = base ? calendar() : published
   return (
     <>
       <div className="leadgrid">

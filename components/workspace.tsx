@@ -45,7 +45,7 @@ const nav = [
   ['/method', 'How it works'],
 ] as const
 export function Workspace({ children }: { children: ReactNode }) {
-  const path = usePathname()
+  const path = usePathname().replace(/(.)\/$/, '$1')
   const query = useSearchParams()
   const storyKey = path === '/stories' ? query.get('story')?.toLowerCase() : undefined
   const linked = storyKey && articles.find((s) => s.id === storyKey || s.stock === storyKey)

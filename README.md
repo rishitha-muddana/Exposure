@@ -6,7 +6,7 @@
 
 **See how news and local prices affect your budget and investments.**
 
-[Demo](#demo) · [Features](#features) · [Getting started](#getting-started) · [How it works](#how-it-works) · [Accuracy](#how-accurate-are-the-estimates) · [Documentation](#documentation)
+[**Live site**](https://rishitha-muddana.github.io/Exposure/) · [Demo](#demo) · [Features](#features) · [Getting started](#getting-started) · [How it works](#how-it-works) · [Accuracy](#how-accurate-are-the-estimates) · [Documentation](#documentation)
 
 <a href="https://github.com/rishitha-muddana/Exposure/actions/workflows/verify.yml"><img alt="Test status" src="https://github.com/rishitha-muddana/Exposure/actions/workflows/verify.yml/badge.svg"></a>
 <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs&logoColor=white">
@@ -78,6 +78,10 @@ npm run dev
 ```
 
 Then open http://localhost:3000.
+
+### Hosted copy
+
+The [live site](https://rishitha-muddana.github.io/Exposure/) is a static copy on GitHub Pages, [published on every push](.github/workflows/pages.yml). Everything on the dashboard works there. Publisher headlines are saved when the site is published, and the API and archived reports need the server version.
 
 ### Production build
 

@@ -4,6 +4,8 @@ import './briefing.css'
 import './outlook.css'
 import { Inspector } from '@/components/inspector'
 import { Workspace } from '@/components/workspace'
+import { base } from '@/lib/site'
+import { Suspense } from 'react'
 import { connection } from 'next/server'
 import type { Metadata } from 'next'
 const url = process.env.PUBLIC_SITE_URL
@@ -18,7 +20,7 @@ export const metadata: Metadata = {
         openGraph: {
           images: [
             {
-              url: '/dashboard.png',
+              url: base + '/dashboard.png',
               width: 1440,
               height: 900,
               alt: 'Exposure dashboard for local prices and portfolio holdings',
@@ -29,15 +31,17 @@ export const metadata: Metadata = {
     : {}),
 }
 export default async function Layout({ children }: { children: React.ReactNode }) {
-  await connection()
+  if (!base) await connection()
+  const app = (
+    <Workspace>
+      {children}
+      <Inspector />
+    </Workspace>
+  )
   return (
     <html lang="en">
-      <body>
-        <Workspace>
-          {children}
-          <Inspector />
-        </Workspace>
-      </body>
+      {/* A static build needs a boundary around anything that reads the address. */}
+      <body>{base ? <Suspense>{app}</Suspense> : app}</body>
     </html>
   )
 }

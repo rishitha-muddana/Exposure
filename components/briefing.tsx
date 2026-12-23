@@ -17,6 +17,7 @@ import { useDesk, External } from './workspace'
 import { type Board, day, pct, amount, regions } from '@/lib/dashboard'
 import { type Article, type PressItem, articles, localStory, gasPrior } from '@/lib/stories'
 import { money } from '@/lib/engine'
+import { base, pressUrl } from '@/lib/site'
 import { Forecast, ForecastLine, HeadlineTest } from './outlook'
 import { Picture } from './pictograms'
 
@@ -39,7 +40,7 @@ function storyValue(b: Board, s: Article) {
 function cover(s: Pick<Article, 'art' | 'stock'>, large = false) {
   return s.art ? (
     <Image
-      src={'/art/' + s.art + '.webp'}
+      src={base + '/art/' + s.art + '.webp'}
       width={1920}
       height={820}
       alt=""
@@ -392,7 +393,7 @@ function usePress() {
     const abort = new AbortController()
     const pull = async () => {
       try {
-        const reply = await fetch('/api/stories', { signal: abort.signal })
+        const reply = await fetch(pressUrl, { signal: abort.signal })
         if (!reply.ok) throw Error()
         const data: News = await reply.json()
         if (!abort.signal.aborted) {

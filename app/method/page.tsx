@@ -21,6 +21,7 @@ import { localStory, storyFor } from '@/lib/stories'
 import { money, sum } from '@/lib/engine'
 import { impact, outlook, validation } from '@/lib/outlook'
 import { replay } from '@/lib/replay'
+import { base } from '@/lib/site'
 import report from '@/data/benchmark.json'
 import { External, useDesk } from '@/components/workspace'
 import './method.css'
@@ -57,7 +58,7 @@ function StoryFlow() {
                 <Image
                   key={item.id}
                   alt=""
-                  src={'/art/' + item.art + '.webp'}
+                  src={base + '/art/' + item.art + '.webp'}
                   data-active={item.id === article.id}
                   width={256}
                   height={110}
@@ -250,9 +251,16 @@ function DataPath() {
         <div>
           <dt>What updates automatically?</dt>
           <dd>
-            While Dashboard or Stories is visible, it checks <code>/api/stories</code> every 15 minutes
-            for updates from nine RSS feeds. Fund weights, closing prices and local price indexes come
-            from a dated snapshot. A new headline leaves those numbers unchanged.
+            {base ? (
+              'On this hosted copy, publisher headlines are saved each time the site is published. '
+            ) : (
+              <>
+                While Dashboard or Stories is visible, it checks <code>/api/stories</code> every 15
+                minutes for updates from nine RSS feeds.{' '}
+              </>
+            )}
+            Fund weights, closing prices and local price indexes come from a dated snapshot. A new
+            headline leaves those numbers unchanged.
           </dd>
         </div>
         <div>
