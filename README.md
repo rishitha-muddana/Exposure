@@ -22,11 +22,15 @@ Exposure is a web dashboard that shows how much a news story or a local price ch
 
 ## Demo
 
+https://github.com/user-attachments/assets/a003d69c-9eb0-4389-b744-d69cfd1f57f3
+
+This one-minute video follows an Amazon headline to a dollar estimate, then does the same for rent and gasoline in a monthly budget. It has sound. You can also [download it in full quality](Exposure.mp4) (77 MB) or [try the live site](https://rishitha-muddana.github.io/Exposure/).
+
 <div align="center">
-<a href="Exposure.mp4"><img src="docs/images/demo.gif" width="800" alt="Clip from the demo: past moves after similar headlines, Amazon exposure across shares and funds, and the estimated dollar change"></a>
+<a href="https://rishitha-muddana.github.io/Exposure/"><img src="docs/images/demo.gif" width="800" alt="Clip from the demo: past moves after similar headlines, Amazon exposure across shares and funds, and the estimated dollar change"></a>
 </div>
 
-This clip shows how an Amazon headline becomes a dollar estimate. The [full one-minute video](Exposure.mp4) also covers rent and gasoline in a monthly budget. It is 77 MB, so you may need to download it to watch it.
+This clip shows how an Amazon headline becomes a dollar estimate.
 
 ## Why Exposure?
 
