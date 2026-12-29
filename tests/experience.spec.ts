@@ -261,6 +261,7 @@ test('holdings, corporate exposure, fund contents and drilldown agree', async ({
   await expect(panel(page)).toContainText('Vanguard 500')
   await close(page)
   await btn(page, 'Company exposure').click()
+  await expect(page).toHaveURL(/\/portfolio\?view=exposure#positions$/)
   await expect(page.locator('.exposures button')).toHaveCount(8)
   await expect(page.locator('.balance')).toContainText('$57,462.79')
   await expect(page.locator('.balance')).toContainText('$42,537.21')

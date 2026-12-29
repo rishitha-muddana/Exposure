@@ -499,7 +499,7 @@ export function Breakdown() {
         </div>
       </div>
       <p>
-        <External href={regions[b.metro].url}>BLS · {b.metro} area</External> · Aug 2025 to Aug 2026.
+        <External href={regions[b.metro].url}>BLS · {b.metro} area</External> · Aug 2025 to Aug 2026.{' '}
         {flat
           ? 'The rent scenario applies only to this view. Select any expense for its published rate.'
           : 'Totals use unrounded values.'}

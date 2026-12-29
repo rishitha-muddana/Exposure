@@ -309,10 +309,11 @@ export function PortfolioPage() {
   const mode = params.get('view') === 'exposure' ? 'exposure' : 'holdings'
   function show(next: 'holdings' | 'exposure') {
     if (mode === next) return
+    // The path stays as it is, because on GitHub Pages it starts with the name of the project.
     window.history.replaceState(
       null,
       '',
-      '/portfolio' + (next === 'exposure' ? '?view=exposure' : '') + '#positions',
+      location.pathname + (next === 'exposure' ? '?view=exposure' : '') + '#positions',
     )
   }
   return (
