@@ -57,12 +57,15 @@ export function Workspace({ children }: { children: ReactNode }) {
     setFeedStory(s)
     select('story-feed')
   }
-  const [stack, setStack] = useState<View[]>([])
+  // The panel belongs to the page it was opened on, so the browser's Back button closes it too.
+  const [opened, setOpened] = useState<{ path: string; views: View[] }>({ path, views: [] })
+  const stack = opened.path === path ? opened.views : []
+  const setStack = (change: (views: View[]) => View[]) => setOpened({ path, views: change(stack) })
   const active = stack[stack.length - 1] ?? first
   const previous = stack.length > 1 ? stack[stack.length - 2] : stack.length ? first : undefined
   const select: Select = (target) => setStack((s) => [...s, target])
   function close() {
-    setStack([])
+    setStack(() => [])
     if (first) window.history.replaceState(null, '', location.pathname)
   }
   const back = stack.length + (first ? 1 : 0) > 1 ? () => setStack((s) => s.slice(0, -1)) : undefined

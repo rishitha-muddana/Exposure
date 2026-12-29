@@ -769,3 +769,14 @@ test('direct stock story links lead with a visible estimate and open no manual s
     await expect(page).toHaveURL(/\/stories$/)
   }
 })
+
+test('going back closes the side panel too', async ({ page }) => {
+  await load(page)
+  await page.getByRole('navigation').getByRole('link', { name: 'Portfolio' }).click()
+  await page.waitForURL('**/portfolio')
+  await page.locator('.invrows button').first().click()
+  await expect(panel(page)).toHaveCount(1)
+  await page.goBack()
+  await expect(page.getByRole('heading', { name: 'Portfolio', exact: true, level: 1 })).toHaveCount(0)
+  await expect(panel(page)).toHaveCount(0)
+})

@@ -23,6 +23,7 @@ function axisLabel(n: number, returns: boolean) {
     style: 'currency',
     currency: 'USD',
     notation: 'compact',
+    minimumFractionDigits: 0, // without this, some browsers write $100.0K and others $100K
     maximumFractionDigits: Math.abs(n) < 1000 ? 2 : 1,
   }).format(n)
 }
